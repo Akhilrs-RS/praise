@@ -3,12 +3,9 @@ import BannerGears from './BannerGears';
 
 export default function Banner() {
   return (
-    <div className="banner" style={{ '--ar': '2.282' }}>
+    <div className="banner">
       <BannerGears />
-      <img className="banner-logo" src={bannerLogo} alt="Praise Engineering Works logo" />
-      <div className="banner-tag">
-        Engineering the <em>Strength</em> Behind Every <em>Structure</em>
-      </div>
+      <img className="banner-logo" src={bannerLogo} alt="Praise Engineering Works" />
     </div>
   );
 }

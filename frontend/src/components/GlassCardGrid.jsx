@@ -1,8 +1,8 @@
 export default function GlassCardGrid({ cards }) {
   return (
-    <div className="why mt-[28px]">
+    <div className="why mt-[24px]">
       {cards.map((card) => (
-        <div key={card.title} className="rv glass">
+        <div key={card.title} className="panel">
           <h3>{card.title}</h3>
           <p>{card.body ?? card.description}</p>
         </div>

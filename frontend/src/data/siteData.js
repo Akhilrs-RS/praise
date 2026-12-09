@@ -9,133 +9,112 @@ import singleWheelTrolleyImg from '../assets/arbana-trolley-single-wheel.jpg';
 
 export const WHATSAPP_NUMBER = '910000000000';
 
+export const CONTACT_INFO = {
+  whatsappNumber: WHATSAPP_NUMBER,
+  phoneDisplay: '',
+  email: '',
+  workshopAddress: '',
+  factoryAddress: '',
+  hours: 'Mon – Sat, 9:00 AM – 6:00 PM',
+  region: 'Kerala, India',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Praise+Engineering+Works',
+};
+
 export const NAV_LINKS = [
   { href: '#top', label: 'Home' },
   { href: '#about', label: 'About' },
-  { href: '#machines', label: 'Products' },
+  { href: '#machines', label: 'Machines' },
   { href: '#services', label: 'Services' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#contact', label: 'Contact' },
 ];
 
-export const HERO_TITLE_LINES = [
-  {
-    className: 'l1',
-    words: [
-      { text: 'Engineering', highlight: false },
-      { text: 'Strength', highlight: true },
-    ],
-  },
-  {
-    className: 'l2',
-    words: [
-      { text: 'Building', highlight: false },
-      { text: 'Trust', highlight: true },
-    ],
-  },
-  {
-    className: 'l3',
-    words: [
-      { text: 'Shaping', highlight: false },
-      { text: 'the', highlight: false },
-      { text: 'Future', highlight: true },
-    ],
-  },
-];
-
-export const HERO_SENTENCE =
-  'We Don’t Just Build Machines; We Build The Foundation Of Tomorrow That Build The Future';
+export const HERO_CONTENT = {
+  eyebrow: 'Praise Engineering Works · Brick & Block Machinery',
+  headline: 'Concrete & clay brick machines built for daily site output.',
+  summary:
+    'Hydraulic brick presses, concrete and pan mixers, interlock vibrator tables, soil sieves, and site trolleys—fabricated, assembled, and load-tested in our workshop.',
+};
 
 export const ABOUT_CARDS = [
   {
-    title: 'Our mission',
+    title: 'Practical machines',
     description:
-      'To build dependable, affordable machinery that helps brick and block makers produce better products with less effort.',
+      'Built for consistent block density, simple operator controls, and steady daily output without unnecessary complexity.',
   },
   {
-    title: 'Our vision',
+    title: 'Serviceable construction',
     description:
-      'To be a trusted name in brick and block making machinery, known for strength, honest service and long machine life.',
+      'Heavy steel frames, standard hydraulic fittings, and replaceable wear parts keep maintenance straightforward on site.',
   },
   {
-    title: 'Our expertise',
+    title: 'In-house fabrication',
     description:
-      'Design, fabrication, assembly, installation and after-sales support, all from one workshop.',
+      'Frame cutting, machining, hydraulic assembly, custom moulds, and spares support handled directly from one workshop.',
   },
 ];
 
 export const WHY_CARDS = [
   {
-    title: 'One supplier, full line',
+    title: 'Complete production line',
     description:
-      'Get the press, mixers, sieve and trolleys from one maker, so every machine works together.',
+      'Source your press, mixer, soil sieve, moulds, and trolleys from one workshop so the whole setup fits together cleanly.',
   },
   {
-    title: 'Made to your sizes',
-    description: 'Moulds and accessories are made for the bricks and blocks your market buys.',
+    title: 'Moulds to your sizes',
+    description:
+      'Moulds and dies are machined for the exact hollow block, solid block, brick, or paver sizes your local market buys.',
   },
   {
-    title: 'Spares and support',
-    description: 'Accessories and replacement parts are available for every machine we make.',
+    title: 'Spares on hand',
+    description:
+      'Replacement liners, blades, hydraulic seals, wheels, and wear components are stocked for every model we build.',
   },
 ];
 
 export const MANUFACTURING_CARDS = [
   {
     title: 'Fabrication',
-    description: 'Steel is cut, bent, welded and machined to the design of each machine.',
+    description:
+      'Structural steel plates and channels are cut, bent, welded, and machined to match each frame and mould drawing.',
   },
   {
     title: 'Assembly',
-    description: 'Frames, hydraulics, motors, moulds and fittings are assembled and aligned.',
+    description:
+      'Frames, hydraulic cylinders, motors, vibrators, and mould boxes are fitted and aligned for smooth operation.',
   },
   {
-    title: 'Testing & quality control',
-    description: 'Each machine is run and checked before it leaves the workshop.',
-  },
-  {
-    title: 'Production capability',
-    placeholders: true,
+    title: 'Workshop testing',
+    description:
+      'Every machine is test-run under load and checked for pressure, alignment, and finish before dispatch.',
   },
 ];
 
 export const SERVICE_CARDS = [
   {
-    title: 'Installation',
-    description: 'Delivery, setting up and commissioning of your machine at site.',
+    title: 'Site installation',
+    description: 'Delivery coordination, setup, and commissioning checks at your yard.',
   },
   {
-    title: 'Maintenance',
-    description: 'Routine checks and servicing to keep output steady.',
+    title: 'Routine servicing',
+    description: 'Scheduled inspections for hydraulics, bearings, and vibration assemblies.',
   },
   {
-    title: 'Repair',
-    description: 'Quick repair of hydraulics, motors, moulds and frames.',
+    title: 'Workshop & field repair',
+    description: 'Repair and reconditioning for hydraulic units, motors, moulds, and frames.',
   },
   {
-    title: 'Technical support',
-    description: 'Phone and WhatsApp guidance for operators.',
+    title: 'Operator support',
+    description: 'Direct phone and WhatsApp troubleshooting for operators and yard staff.',
   },
   {
-    title: 'Custom engineering',
-    description: 'Moulds and machine changes made to your block and brick sizes.',
+    title: 'Custom moulds',
+    description: 'Mould changes and new die sets built to your block or paver dimensions.',
   },
   {
     title: 'Spare parts',
-    description: 'Spare parts and replacement components for every machine we make.',
+    description: 'Replacement components, blades, liners, and hardware ready when needed.',
   },
-];
-
-export const GALLERY_TILES = [
-  { title: 'Factory & workshop', placeholder: 'Add factory photos' },
-  { title: 'Customer installations', placeholder: 'Add delivered machines and project photos' },
-  { title: 'Machines in operation', placeholder: 'Add product videos' },
-];
-
-export const CLIENT_CARDS = [
-  { placeholder: 'Add customer feedback', title: 'Customer name, company' },
-  { placeholder: 'Add customer feedback', title: 'Customer name, company' },
-  { placeholder: 'Add client companies and business partners', title: 'Partners' },
 ];
 
 export const ENQUIRY_OPTIONS = [
@@ -155,142 +134,106 @@ export const ENQUIRY_OPTIONS = [
 export const MACHINE_CATEGORIES = [
   {
     title: 'Concrete brick making machines',
-    description: 'Presses and mixers for making concrete bricks and blocks.',
+    description: 'Presses, mixers, and moulds for hollow blocks, solid blocks, and concrete bricks.',
     products: [
       {
         name: 'Hydraulic brick machine',
         image: hydraulicImg,
         alt: 'Hydraulic brick machine',
         description:
-          'Presses strong, uniform hollow blocks, solid concrete blocks and bricks with hydraulic force. Built for steady daily production.',
-        accessories: 'moulds in your brick sizes, pallets, hydraulic fittings',
-        specs: [
-          { label: 'Capacity (units / hour):', value: 'add' },
-          { label: 'Motor / power:', value: 'add' },
-          { label: 'Size and weight:', value: 'add' },
-        ],
+          'Presses dense hollow blocks, solid concrete blocks, and bricks under hydraulic pressure for steady daily yard output.',
+        accessories: 'Moulds in your block sizes, pallets, hydraulic fittings',
+        specs: [],
       },
       {
         name: 'Hopper concrete mixer',
         image: hopperImg,
         alt: 'Hopper concrete mixer',
         description:
-          'Mixes concrete evenly and tips it through a hopper so batches are fast and consistent.',
-        accessories: 'hopper, drive unit, spare blades',
-        specs: [
-          { label: 'Capacity (units / hour):', value: 'add' },
-          { label: 'Motor / power:', value: 'add' },
-          { label: 'Size and weight:', value: 'add' },
-        ],
+          'Mixes concrete uniformly and discharges through a tipping hopper for fast batch turnaround.',
+        accessories: 'Tipping hopper, drive unit, spare blades',
+        specs: [],
       },
       {
         name: 'Brick moulds',
         image: null,
         alt: 'Brick moulds',
         description:
-          'Precision moulds for the hydraulic brick machine, made to the brick and block sizes you sell.',
-        accessories: 'mould liners, spare mould sets',
-        specs: [
-          { label: 'Block / brick sizes:', value: 'add' },
-          { label: 'Material:', value: 'add' },
-          { label: 'Fits machine:', value: 'add' },
-        ],
+          'Machined steel moulds for hydraulic brick machines, built to the exact brick and block dimensions you supply.',
+        accessories: 'Mould liners, spare mould sets',
+        specs: [],
       },
     ],
   },
   {
     title: 'Interlockings',
-    description: 'Equipment for making interlocking bricks and pavers.',
+    description: 'Vibration tables and pan mixers for interlocking bricks and pavers.',
     products: [
       {
         name: 'Interlock vibrator table',
         image: interlockImg,
         alt: 'Interlock vibrator table',
         description:
-          'Vibrates the mould to compact material for dense interlocking bricks and pavers.',
-        accessories: 'interlock moulds, vibrator motor',
-        specs: [
-          { label: 'Capacity (units / hour):', value: 'add' },
-          { label: 'Motor / power:', value: 'add' },
-          { label: 'Size and weight:', value: 'add' },
-        ],
+          'Compacts concrete mix inside paver and interlock moulds with steady high-frequency vibration.',
+        accessories: 'Interlock moulds, vibrator motor',
+        specs: [],
       },
       {
         name: 'Pan mixer',
         image: panMixerImg,
         alt: 'Pan mixer',
         description:
-          'Blends pigment and material thoroughly so colour stays even across every batch.',
-        accessories: 'mixing blades, discharge gate',
-        specs: [
-          { label: 'Capacity (units / hour):', value: 'add' },
-          { label: 'Motor / power:', value: 'add' },
-          { label: 'Size and weight:', value: 'add' },
-        ],
+          'Blends aggregate, cement, and colour pigment evenly so interlock batches stay consistent.',
+        accessories: 'Mixing blades, discharge gate',
+        specs: [],
       },
     ],
   },
   {
     title: 'Mud brick machine',
-    description: 'Preparing soil and making mud bricks.',
+    description: 'Soil preparation and brick forming for mud and stabilised soil blocks.',
     products: [
       {
         name: 'Soil sieving machine',
         image: soilSievingImg,
         alt: 'Soil sieving machine',
         description:
-          'Removes stones and lumps from soil so you get clean, fine material for brick making.',
-        accessories: 'sieve meshes in several sizes',
-        specs: [
-          { label: 'Capacity (units / hour):', value: 'add' },
-          { label: 'Motor / power:', value: 'add' },
-          { label: 'Size and weight:', value: 'add' },
-        ],
+          'Screens out stones and hard lumps from raw soil to prepare clean, fine material before pressing.',
+        accessories: 'Sieve meshes in multiple grades',
+        specs: [],
       },
       {
         name: 'Mud brick machine',
         image: mudBrickImg,
         alt: 'Mud brick machine',
         description:
-          'Forms mud and stabilised soil bricks quickly, with less labour than hand moulding.',
-        accessories: 'mud brick moulds',
-        specs: [
-          { label: 'Capacity (units / hour):', value: 'add' },
-          { label: 'Motor / power:', value: 'add' },
-          { label: 'Size and weight:', value: 'add' },
-        ],
+          'Forms mud and stabilised soil bricks quickly with uniform sizing and lower manual effort.',
+        accessories: 'Mud brick moulds',
+        specs: [],
       },
     ],
   },
   {
     title: 'Arbana trolleys',
-    description: 'Trolleys for moving bricks, soil and concrete around the site.',
+    description: 'Heavy steel trolleys for hauling bricks, soil, and concrete across the site.',
     products: [
       {
         name: 'Arbana trolley, two wheels',
         image: twoWheelTrolleyImg,
         alt: 'Two-wheel Arbana trolley',
         description:
-          'A deep steel tray on two pneumatic wheels. Carries heavier loads of bricks, soil and concrete with stable balance.',
-        accessories: 'wheels, tyres, handles',
-        specs: [
-          { label: 'Tray capacity:', value: 'add' },
-          { label: 'Wheels / tyres:', value: 'add' },
-          { label: 'Weight:', value: 'add' },
-        ],
+          'Deep steel tray on two pneumatic wheels, balanced for carrying heavier loads of bricks, soil, and concrete.',
+        accessories: 'Wheels, tyres, handles',
+        specs: [],
       },
       {
         name: 'Arbana trolley, single wheel',
         image: singleWheelTrolleyImg,
         alt: 'Single-wheel Arbana trolley',
         description:
-          'A light single-wheel barrow that turns easily in tight spaces and on uneven ground.',
-        accessories: 'wheel, tyre, handles',
-        specs: [
-          { label: 'Tray capacity:', value: 'add' },
-          { label: 'Wheel / tyre:', value: 'add' },
-          { label: 'Weight:', value: 'add' },
-        ],
+          'Compact single-wheel barrow built for easy turning in narrow curing yards and uneven ground.',
+        accessories: 'Wheel, tyre, handles',
+        specs: [],
       },
     ],
   },

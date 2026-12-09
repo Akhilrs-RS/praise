@@ -5,7 +5,6 @@ import Hero from './components/Hero';
 import MachinesCta from './components/MachinesCta';
 import {
   AboutSection,
-  ClientsSection,
   ManufacturingSection,
   ServicesSection,
   WhySection,
@@ -16,7 +15,6 @@ import MachinesPage from './components/MachinesPage';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import { ENQUIRY_OPTIONS } from './data/siteData';
-import { useScrollReveal } from './hooks/useScrollReveal';
 
 function isMachinesHash(hash) {
   const id = hash.replace(/^#/, '');
@@ -49,7 +47,6 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'instant' });
         }
         isFirstRoute.current = false;
-        window.dispatchEvent(new Event('resize'));
       });
     }
 
@@ -58,8 +55,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleRoute);
   }, []);
 
-  useScrollReveal(isMachinesView ? 'machines' : 'home');
-
   return (
     <>
       <Header />
@@ -67,13 +62,12 @@ export default function App() {
         <div id="view-home" hidden={isMachinesView}>
           <Banner />
           <Hero />
-          <MachinesCta />
           <AboutSection />
           <WhySection />
           <ManufacturingSection />
           <ServicesSection />
+          <MachinesCta />
           <GallerySection />
-          <ClientsSection />
           <ContactSection
             selectedMachine={selectedMachine}
             onSelectMachine={setSelectedMachine}

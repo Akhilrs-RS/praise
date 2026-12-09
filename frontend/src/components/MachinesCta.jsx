@@ -1,17 +1,13 @@
-import { useLiquidButton } from '../hooks/useLiquidButton';
-
 export default function MachinesCta() {
-  const btnHandlers = useLiquidButton();
-
   return (
     <section id="machines-cta">
-      <div className="wrap">
-        <p className="lead rv">
-          Everything for making bricks and blocks, from mixing the material to carrying the finished
-          product.
+      <div className="wrap cta-row">
+        <p className="lead">
+          Everything for concrete and clay block yards—from sieving and mixing to pressing,
+          vibration, and site handling.
         </p>
-        <a className="btn big rv" href="#machines" {...btnHandlers}>
-          Our machines <span aria-hidden="true">&rarr;</span>
+        <a className="btn big" href="#machines">
+          Browse machines <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </section>

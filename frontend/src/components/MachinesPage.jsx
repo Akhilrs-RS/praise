@@ -1,35 +1,32 @@
 import { MACHINE_CATEGORIES, WHATSAPP_NUMBER } from '../data/siteData';
-import { useLiquidButton } from '../hooks/useLiquidButton';
 
 export default function MachinesPage({ hidden, onQuoteClick }) {
-  const btnHandlers = useLiquidButton();
-
   return (
     <div id="view-machines" hidden={hidden}>
       <section id="products" className="mpage">
         <div className="wrap">
           <div className="mtools">
-            <a className="btn back" href="#top" {...btnHandlers}>
+            <a className="btn btn-outline" href="#top">
               &larr; Back to home
             </a>
             <a
-              className="btn"
+              className="btn btn-outline"
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%2C%20please%20send%20me%20the%20Praise%20Engineering%20Works%20product%20catalogue.`}
-              {...btnHandlers}
+              target="_blank"
+              rel="noopener"
             >
               Request product catalogue (PDF)
             </a>
           </div>
-          <h2 className="rv">Our machines</h2>
-          <p className="lead rv">
-            Hollow block, concrete block and brick making machines, plus mixers, moulds and
-            trolleys. Each machine is supplied with the accessories it needs, and a quotation is
-            available for every model.
+          <h2>Our machines</h2>
+          <p className="lead">
+            Hydraulic brick machines, hollow and solid block presses, mixers, moulds, and site
+            trolleys. Every model is supplied with matching accessories and spares.
           </p>
 
           {MACHINE_CATEGORIES.map((category) => (
             <div key={category.title}>
-              <div className="cat rv">
+              <div className="cat">
                 <h3>{category.title}</h3>
                 <p>{category.description}</p>
               </div>
@@ -49,19 +46,20 @@ export default function MachinesPage({ hidden, onQuoteClick }) {
                     <div className="acc">
                       <b>Accessories:</b> {product.accessories}
                     </div>
-                    <ul className="spec">
-                      {product.specs.map((spec) => (
-                        <li key={spec.label}>
-                          <b>{spec.label}</b> <span className="ph">{spec.value}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {product.specs && product.specs.length > 0 && (
+                      <ul className="spec">
+                        {product.specs.map((spec) => (
+                          <li key={spec.label}>
+                            <b>{spec.label}</b> {spec.value}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     <a
                       className="btn sm"
                       href="#contact"
                       data-product={product.name}
                       onClick={() => onQuoteClick(product.name)}
-                      {...btnHandlers}
                     >
                       Get a quote
                     </a>

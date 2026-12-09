@@ -16,9 +16,8 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a className="top-name" href="#top" aria-label="Praise Engineering Works">
-          <b>Praise</b>
-          <span>Engineering Works</span>
+        <a className="btn" href="#contact">
+          Request quote
         </a>
       </div>
     </header>

@@ -1,9 +1,6 @@
-import { ENQUIRY_OPTIONS, WHATSAPP_NUMBER } from '../data/siteData';
-import { useLiquidButton } from '../hooks/useLiquidButton';
+import { CONTACT_INFO, ENQUIRY_OPTIONS } from '../data/siteData';
 
 export default function ContactSection({ selectedMachine, onSelectMachine }) {
-  const btnHandlers = useLiquidButton();
-
   function handleSubmit(e) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
@@ -19,7 +16,7 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
       '\nMessage: ' +
       (d.get('t') || '-');
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`,
+      `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(t)}`,
       '_blank',
       'noopener'
     );
@@ -29,60 +26,65 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
     <section id="contact">
       <div className="wrap contact">
         <div>
-          <h2 className="rv">Ask for a quote</h2>
-          <p className="lead rv">
-            Tell us which machine you need and your daily brick target. We will reply with
-            specifications and a price.
+          <h2>Ask for a quote</h2>
+          <p className="lead">
+            Tell us which machine you need, your block or brick sizes, and your daily output target.
+            We will share machine details and pricing.
           </p>
           <a
             className="btn"
             id="wa"
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Praise%20Engineering%20Works%2C%20I%20need%20a%20quote%20for%20a%20machine.`}
-            {...btnHandlers}
+            href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=Hello%20Praise%20Engineering%20Works%2C%20I%20need%20a%20quote%20for%20a%20machine.`}
+            target="_blank"
+            rel="noopener"
           >
             Message on WhatsApp
           </a>
         </div>
 
-        <dl className="rv glass">
-          <dt>Phone / WhatsApp</dt>
+        <dl className="panel">
+          {CONTACT_INFO.phoneDisplay && (
+            <>
+              <dt>Phone / WhatsApp</dt>
+              <dd>{CONTACT_INFO.phoneDisplay}</dd>
+            </>
+          )}
+          {CONTACT_INFO.email && (
+            <>
+              <dt>Email</dt>
+              <dd>{CONTACT_INFO.email}</dd>
+            </>
+          )}
+          {CONTACT_INFO.workshopAddress && (
+            <>
+              <dt>Workshop address</dt>
+              <dd>{CONTACT_INFO.workshopAddress}</dd>
+            </>
+          )}
+          {CONTACT_INFO.factoryAddress && (
+            <>
+              <dt>Factory address</dt>
+              <dd>{CONTACT_INFO.factoryAddress}</dd>
+            </>
+          )}
+          <dt>Location</dt>
+          <dd>{CONTACT_INFO.region}</dd>
+          <dt>Working hours</dt>
+          <dd>{CONTACT_INFO.hours}</dd>
+          <dt>Enquiries</dt>
+          <dd>Send requirements via the form below or WhatsApp</dd>
+          <dt>Directions</dt>
           <dd>
-            <span className="ph">+91 00000 00000</span>
-          </dd>
-          <dt>Email</dt>
-          <dd>
-            <span className="ph">info@yourdomain.com</span>
-          </dd>
-          <dt>Workshop address</dt>
-          <dd>
-            <span className="ph">Your workshop address, town, state, PIN</span>
-          </dd>
-          <dt>Hours</dt>
-          <dd>
-            <span className="ph">Mon to Sat, 9 am to 6 pm</span>
-          </dd>
-          <dt>Factory address</dt>
-          <dd>
-            <span className="ph">Your factory address</span>
-          </dd>
-          <dt>Google Maps</dt>
-          <dd>
-            <a
-              className="maplink"
-              href="https://www.google.com/maps/search/?api=1&query=Praise+Engineering+Works"
-              target="_blank"
-              rel="noopener"
-            >
-              Open our location on Google Maps
+            <a className="maplink" href={CONTACT_INFO.mapsUrl} target="_blank" rel="noopener">
+              Open location on Google Maps
             </a>
           </dd>
         </dl>
 
         <form
-          className="glass enq rv"
+          className="panel enq"
           id="enq"
           aria-labelledby="enq-heading"
-          style={{ gridColumn: '1/-1' }}
           onSubmit={handleSubmit}
         >
           <h3 id="enq-heading">Send an enquiry</h3>
@@ -95,7 +97,7 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
             <input id="enq-p" name="p" type="tel" inputMode="tel" autoComplete="tel" required />
           </label>
           <label htmlFor="enq-e">
-            Email
+            Email (optional)
             <input
               id="enq-e"
               name="e"
@@ -122,10 +124,10 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
             </select>
           </label>
           <label htmlFor="enq-t" className="full">
-            Message
+            Block sizes, daily target &amp; notes
             <textarea id="enq-t" name="t" rows={3} />
           </label>
-          <button className="btn" type="submit" {...btnHandlers}>
+          <button className="btn" type="submit">
             Send enquiry on WhatsApp
           </button>
         </form>
