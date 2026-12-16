@@ -1,0 +1,6 @@
+@PraiseEngineering.Api_HostAddress = http://localhost:5270
+
+GET {{PraiseEngineering.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

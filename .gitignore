@@ -4,6 +4,11 @@ node_modules/
 # Production build
 dist/
 
+# .NET build & local dev config
+backend/**/bin/
+backend/**/obj/
+backend/**/appsettings.Development.json
+
 # Environment variables
 .env
 .env.*

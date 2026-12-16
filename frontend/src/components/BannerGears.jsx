@@ -1,6 +1,6 @@
 export default function BannerGears() {
   return (
-    <svg className="gears" viewBox="-176 -213 1225 537" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>
+    <svg className="gears" viewBox="-176 -213 1225 537" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
 <radialGradient id="stl" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#b4bcc3"/><stop offset=".28" stopColor="#9ba3ab"/><stop offset=".6" stopColor="#7a828b"/><stop offset=".86" stopColor="#5a626b"/><stop offset="1" stopColor="#363c43"/></radialGradient>
 <radialGradient id="org" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#ffc870"/><stop offset=".3" stopColor="#f7a53a"/><stop offset=".62" stopColor="#da8410"/><stop offset=".86" stopColor="#a86000"/><stop offset="1" stopColor="#6e3c00"/></radialGradient>
 <radialGradient id="hubS" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#e6eaee"/><stop offset=".6" stopColor="#8a929a"/><stop offset="1" stopColor="#3b4147"/></radialGradient>

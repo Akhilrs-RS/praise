@@ -1,10 +1,10 @@
 import { WHATSAPP_NUMBER } from '../data/siteData';
 
-export default function WhatsAppFloat() {
+export default function WhatsAppFloat({ whatsappNumber = WHATSAPP_NUMBER }) {
   return (
     <a
       className="wa-float"
-      href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Praise%20Engineering%20Works%2C%20I%20would%20like%20to%20know%20more%20about%20your%20machines.`}
+      href={`https://wa.me/${whatsappNumber}?text=Hello%20Praise%20Engineering%20Works%2C%20I%20would%20like%20to%20know%20more%20about%20your%20machines.`}
       target="_blank"
       rel="noopener"
       aria-label="Chat on WhatsApp"

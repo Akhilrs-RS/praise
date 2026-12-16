@@ -1,25 +1,43 @@
+import { useState } from 'react';
 import { CONTACT_INFO, ENQUIRY_OPTIONS } from '../data/siteData';
+import { submitEnquiry } from '../api/client';
 
-export default function ContactSection({ selectedMachine, onSelectMachine }) {
-  function handleSubmit(e) {
+export default function ContactSection({
+  selectedMachine,
+  onSelectMachine,
+  contactInfo = CONTACT_INFO,
+  enquiryOptions = ENQUIRY_OPTIONS,
+}) {
+  const [submitting, setSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState(null);
+
+  async function handleSubmit(e) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const t =
-      'Hello Praise Engineering Works,\nName: ' +
-      d.get('n') +
-      '\nPhone: ' +
-      d.get('p') +
-      '\nEmail: ' +
-      (d.get('e') || '-') +
-      '\nMachine: ' +
-      d.get('m') +
-      '\nMessage: ' +
-      (d.get('t') || '-');
-    window.open(
-      `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(t)}`,
-      '_blank',
-      'noopener'
-    );
+    const form = e.currentTarget;
+    const d = new FormData(form);
+
+    const payload = {
+      name: String(d.get('n') ?? '').trim(),
+      phone: String(d.get('p') ?? '').trim(),
+      email: String(d.get('e') ?? '').trim() || null,
+      machineName: String(d.get('m') ?? selectedMachine).trim(),
+      message: String(d.get('t') ?? '').trim() || null,
+    };
+
+    setSubmitting(true);
+    setSubmitResult(null);
+
+    try {
+      const result = await submitEnquiry(payload, contactInfo.whatsappNumber);
+      setSubmitResult(result);
+      if (result.savedToBackend) {
+        form.reset();
+      } else if (result.whatsAppUrl) {
+        window.open(result.whatsAppUrl, '_blank', 'noopener');
+      }
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -34,7 +52,7 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
           <a
             className="btn"
             id="wa"
-            href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=Hello%20Praise%20Engineering%20Works%2C%20I%20need%20a%20quote%20for%20a%20machine.`}
+            href={`https://wa.me/${contactInfo.whatsappNumber}?text=Hello%20Praise%20Engineering%20Works%2C%20I%20need%20a%20quote%20for%20a%20machine.`}
             target="_blank"
             rel="noopener"
           >
@@ -43,39 +61,39 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
         </div>
 
         <dl className="panel">
-          {CONTACT_INFO.phoneDisplay && (
+          {contactInfo.phoneDisplay && (
             <>
               <dt>Phone / WhatsApp</dt>
-              <dd>{CONTACT_INFO.phoneDisplay}</dd>
+              <dd>{contactInfo.phoneDisplay}</dd>
             </>
           )}
-          {CONTACT_INFO.email && (
+          {contactInfo.email && (
             <>
               <dt>Email</dt>
-              <dd>{CONTACT_INFO.email}</dd>
+              <dd>{contactInfo.email}</dd>
             </>
           )}
-          {CONTACT_INFO.workshopAddress && (
+          {contactInfo.workshopAddress && (
             <>
               <dt>Workshop address</dt>
-              <dd>{CONTACT_INFO.workshopAddress}</dd>
+              <dd>{contactInfo.workshopAddress}</dd>
             </>
           )}
-          {CONTACT_INFO.factoryAddress && (
+          {contactInfo.factoryAddress && (
             <>
               <dt>Factory address</dt>
-              <dd>{CONTACT_INFO.factoryAddress}</dd>
+              <dd>{contactInfo.factoryAddress}</dd>
             </>
           )}
           <dt>Location</dt>
-          <dd>{CONTACT_INFO.region}</dd>
+          <dd>{contactInfo.region}</dd>
           <dt>Working hours</dt>
-          <dd>{CONTACT_INFO.hours}</dd>
+          <dd>{contactInfo.hours}</dd>
           <dt>Enquiries</dt>
           <dd>Send requirements via the form below or WhatsApp</dd>
           <dt>Directions</dt>
           <dd>
-            <a className="maplink" href={CONTACT_INFO.mapsUrl} target="_blank" rel="noopener">
+            <a className="maplink" href={contactInfo.mapsUrl} target="_blank" rel="noopener">
               Open location on Google Maps
             </a>
           </dd>
@@ -116,7 +134,7 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
               value={selectedMachine}
               onChange={(e) => onSelectMachine(e.target.value)}
             >
-              {ENQUIRY_OPTIONS.map((opt) => (
+              {enquiryOptions.map((opt) => (
                 <option key={opt} value={opt}>
                   {opt}
                 </option>
@@ -127,9 +145,26 @@ export default function ContactSection({ selectedMachine, onSelectMachine }) {
             Block sizes, daily target &amp; notes
             <textarea id="enq-t" name="t" rows={3} />
           </label>
-          <button className="btn" type="submit">
-            Send enquiry on WhatsApp
-          </button>
+          <div className="full flex flex-wrap items-center gap-4">
+            <button className="btn" type="submit" disabled={submitting}>
+              {submitting ? 'Sending enquiry...' : 'Send enquiry'}
+            </button>
+            {submitResult?.savedToBackend && (
+              <span className="text-sm text-[#eceff2]">
+                Enquiry saved (Ref: PEW-{submitResult.id}).{' '}
+                {submitResult.whatsAppUrl && (
+                  <a
+                    className="maplink"
+                    href={submitResult.whatsAppUrl}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Also open in WhatsApp
+                  </a>
+                )}
+              </span>
+            )}
+          </div>
         </form>
       </div>
     </section>

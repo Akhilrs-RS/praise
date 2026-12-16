@@ -1,6 +1,11 @@
 import { MACHINE_CATEGORIES, WHATSAPP_NUMBER } from '../data/siteData';
 
-export default function MachinesPage({ hidden, onQuoteClick }) {
+export default function MachinesPage({
+  hidden,
+  categories = MACHINE_CATEGORIES,
+  whatsappNumber = WHATSAPP_NUMBER,
+  onQuoteClick,
+}) {
   return (
     <div id="view-machines" hidden={hidden}>
       <section id="products" className="mpage">
@@ -11,7 +16,7 @@ export default function MachinesPage({ hidden, onQuoteClick }) {
             </a>
             <a
               className="btn btn-outline"
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%2C%20please%20send%20me%20the%20Praise%20Engineering%20Works%20product%20catalogue.`}
+              href={`https://wa.me/${whatsappNumber}?text=Hello%2C%20please%20send%20me%20the%20Praise%20Engineering%20Works%20product%20catalogue.`}
               target="_blank"
               rel="noopener"
             >
@@ -24,20 +29,20 @@ export default function MachinesPage({ hidden, onQuoteClick }) {
             trolleys. Every model is supplied with matching accessories and spares.
           </p>
 
-          {MACHINE_CATEGORIES.map((category) => (
-            <div key={category.title}>
+          {categories.map((category) => (
+            <div key={category.slug ?? category.title}>
               <div className="cat">
                 <h3>{category.title}</h3>
                 <p>{category.description}</p>
               </div>
               <div className="products">
-                {category.products.map((product) => (
-                  <div key={product.name} className="p">
+                {(category.products ?? []).map((product) => (
+                  <div key={product.slug ?? product.name} className="p">
                     {product.image && (
                       <img
                         className="shot"
                         src={product.image}
-                        alt={product.alt}
+                        alt={product.alt ?? product.name}
                         loading="lazy"
                       />
                     )}

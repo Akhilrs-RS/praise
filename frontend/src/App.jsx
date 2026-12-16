@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Header from './components/Header';
 import Banner from './components/Banner';
 import Hero from './components/Hero';
@@ -14,7 +14,8 @@ import ContactSection from './components/ContactSection';
 import MachinesPage from './components/MachinesPage';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
-import { ENQUIRY_OPTIONS } from './data/siteData';
+import { CONTACT_INFO, ENQUIRY_OPTIONS, MACHINE_CATEGORIES } from './data/siteData';
+import { fetchMachineCategories, fetchSiteSettings } from './api/client';
 
 function isMachinesHash(hash) {
   const id = hash.replace(/^#/, '');
@@ -26,7 +27,23 @@ export default function App() {
     typeof window !== 'undefined' ? isMachinesHash(window.location.hash) : false
   );
   const [selectedMachine, setSelectedMachine] = useState(ENQUIRY_OPTIONS[0]);
+  const [categories, setCategories] = useState(MACHINE_CATEGORIES);
+  const [contactInfo, setContactInfo] = useState(CONTACT_INFO);
   const isFirstRoute = useRef(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchMachineCategories(controller.signal)
+      .then((data) => setCategories(data))
+      .catch(() => {});
+
+    fetchSiteSettings(controller.signal)
+      .then((data) => setContactInfo(data))
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     function handleRoute() {
@@ -55,31 +72,54 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleRoute);
   }, []);
 
+  const galleryShots = useMemo(
+    () =>
+      categories.flatMap((cat) =>
+        (cat.products ?? [])
+          .filter((p) => Boolean(p.image))
+          .map((p) => ({ src: p.image, alt: p.alt ?? p.name }))
+      ),
+    [categories]
+  );
+
+  const enquiryOptions = useMemo(() => {
+    const names = categories.flatMap((c) => (c.products ?? []).map((p) => p.name));
+    if (!names.length) return ENQUIRY_OPTIONS;
+    return [...names, 'Spare parts or service', 'Other'];
+  }, [categories]);
+
   return (
     <>
       <Header />
       <main id="top">
         <div id="view-home" hidden={isMachinesView}>
-          <Banner />
+          <Banner
+            categories={categories}
+            onQuoteClick={(productName) => setSelectedMachine(productName)}
+          />
           <Hero />
           <AboutSection />
           <WhySection />
           <ManufacturingSection />
           <ServicesSection />
           <MachinesCta />
-          <GallerySection />
+          <GallerySection shots={galleryShots} />
           <ContactSection
             selectedMachine={selectedMachine}
             onSelectMachine={setSelectedMachine}
+            contactInfo={contactInfo}
+            enquiryOptions={enquiryOptions}
           />
         </div>
         <MachinesPage
           hidden={!isMachinesView}
+          categories={categories}
+          whatsappNumber={contactInfo.whatsappNumber}
           onQuoteClick={(productName) => setSelectedMachine(productName)}
         />
       </main>
       <Footer />
-      <WhatsAppFloat />
+      <WhatsAppFloat whatsappNumber={contactInfo.whatsappNumber} />
     </>
   );
 }

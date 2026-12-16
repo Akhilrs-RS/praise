@@ -7,6 +7,17 @@ import mudBrickImg from '../assets/mud-brick-machine.jpg';
 import twoWheelTrolleyImg from '../assets/arbana-trolley-two-wheels.jpg';
 import singleWheelTrolleyImg from '../assets/arbana-trolley-single-wheel.jpg';
 
+export const MACHINE_IMAGES = {
+  'hydraulic-brick-machine': hydraulicImg,
+  'hopper-concrete-mixer': hopperImg,
+  'interlock-vibrator-table': interlockImg,
+  'pan-mixer': panMixerImg,
+  'soil-sieving-machine': soilSievingImg,
+  'mud-brick-machine': mudBrickImg,
+  'arbana-trolley-two-wheels': twoWheelTrolleyImg,
+  'arbana-trolley-single-wheel': singleWheelTrolleyImg,
+};
+
 export const WHATSAPP_NUMBER = '910000000000';
 
 export const CONTACT_INFO = {
@@ -35,6 +46,25 @@ export const HERO_CONTENT = {
   summary:
     'Hydraulic brick presses, concrete and pan mixers, interlock vibrator tables, soil sieves, and site trolleys—fabricated, assembled, and load-tested in our workshop.',
 };
+
+export const BANNER_HIGHLIGHTS = [
+  {
+    label: '4 Machine Lines',
+    detail: 'Concrete brick presses, interlock tables, mud brick units & site trolleys',
+  },
+  {
+    label: 'Custom Moulds',
+    detail: 'Machined to the brick, block & paver sizes your local market buys',
+  },
+  {
+    label: 'Load-Tested',
+    detail: 'Every frame, hydraulic unit & mixer checked under load before dispatch',
+  },
+  {
+    label: 'Direct Spares',
+    detail: 'Replacement blades, liners, hydraulic seals & operator support',
+  },
+];
 
 export const ABOUT_CARDS = [
   {
