@@ -14,8 +14,10 @@ import ContactSection from './components/ContactSection';
 import MachinesPage from './components/MachinesPage';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
+import BackToTop from './components/BackToTop';
 import { CONTACT_INFO, ENQUIRY_OPTIONS, MACHINE_CATEGORIES } from './data/siteData';
 import { fetchMachineCategories, fetchSiteSettings } from './api/client';
+import { useScrollAnimations } from './hooks/useScrollAnimations';
 
 function isMachinesHash(hash) {
   const id = hash.replace(/^#/, '');
@@ -29,6 +31,8 @@ export default function App() {
   const [selectedMachine, setSelectedMachine] = useState(ENQUIRY_OPTIONS[0]);
   const [categories, setCategories] = useState(MACHINE_CATEGORIES);
   const [contactInfo, setContactInfo] = useState(CONTACT_INFO);
+  const [activeHref, setActiveHref] = useState('#top');
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const isFirstRoute = useRef(true);
 
   useEffect(() => {
@@ -88,9 +92,20 @@ export default function App() {
     return [...names, 'Spare parts or service', 'Other'];
   }, [categories]);
 
+  const totalMachines = useMemo(
+    () => categories.reduce((sum, c) => sum + (c.products?.length ?? 0), 0),
+    [categories]
+  );
+
+  useScrollAnimations(isMachinesView ? 'machines' : 'home', totalMachines, {
+    onActiveHrefChange: setActiveHref,
+    onBackToTopChange: setShowBackToTop,
+  });
+
   return (
     <>
-      <Header />
+      <div id="scroll-progress" aria-hidden="true" />
+      <Header activeHref={activeHref} />
       <main id="top">
         <div id="view-home" hidden={isMachinesView}>
           <Banner
@@ -119,6 +134,7 @@ export default function App() {
         />
       </main>
       <Footer />
+      <BackToTop visible={showBackToTop} />
       <WhatsAppFloat whatsappNumber={contactInfo.whatsappNumber} />
     </>
   );

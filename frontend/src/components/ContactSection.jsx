@@ -43,7 +43,7 @@ export default function ContactSection({
   return (
     <section id="contact">
       <div className="wrap contact">
-        <div>
+        <div data-animate="reveal">
           <h2>Ask for a quote</h2>
           <p className="lead">
             Tell us which machine you need, your block or brick sizes, and your daily output target.
@@ -60,7 +60,7 @@ export default function ContactSection({
           </a>
         </div>
 
-        <dl className="panel">
+        <dl className="panel" data-animate="card" style={{ '--stagger': 1 }}>
           {contactInfo.phoneDisplay && (
             <>
               <dt>Phone / WhatsApp</dt>
@@ -103,6 +103,7 @@ export default function ContactSection({
           className="panel enq"
           id="enq"
           aria-labelledby="enq-heading"
+          data-animate="reveal"
           onSubmit={handleSubmit}
         >
           <h3 id="enq-heading">Send an enquiry</h3>

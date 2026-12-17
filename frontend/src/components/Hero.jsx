@@ -4,12 +4,12 @@ export default function Hero() {
   return (
     <div id="intro" className="hero">
       <div className="wrap hero-row">
-        <div>
+        <div data-animate="reveal">
           <p className="hero-eyebrow">{HERO_CONTENT.eyebrow}</p>
           <h2>{HERO_CONTENT.headline}</h2>
           <p className="hero-summary">{HERO_CONTENT.summary}</p>
         </div>
-        <div className="hero-links" aria-label="Quick section links">
+        <div className="hero-links" data-animate="card" style={{ '--stagger': 1 }} aria-label="Quick section links">
           <a className="btn btn-outline" href="#about">
             About PEW
           </a>

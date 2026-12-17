@@ -31,20 +31,27 @@ export default function MachinesPage({
 
           {categories.map((category) => (
             <div key={category.slug ?? category.title}>
-              <div className="cat">
+              <div className="cat" data-animate="reveal">
                 <h3>{category.title}</h3>
                 <p>{category.description}</p>
               </div>
               <div className="products">
-                {(category.products ?? []).map((product) => (
-                  <div key={product.slug ?? product.name} className="p">
+                {(category.products ?? []).map((product, idx) => (
+                  <div
+                    key={product.slug ?? product.name}
+                    className="p"
+                    data-animate="card"
+                    style={{ '--stagger': idx % 3 }}
+                  >
                     {product.image && (
-                      <img
-                        className="shot"
-                        src={product.image}
-                        alt={product.alt ?? product.name}
-                        loading="lazy"
-                      />
+                      <div className="p-media">
+                        <img
+                          className="shot"
+                          src={product.image}
+                          alt={product.alt ?? product.name}
+                          loading="lazy"
+                        />
+                      </div>
                     )}
                     <h3>{product.name}</h3>
                     <p>{product.description}</p>

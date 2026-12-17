@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@property --nav-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --nav-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 :root {
   --bg: #000000;
   --surface: #0a0b0d;
@@ -104,8 +116,15 @@ header.top {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(0, 0, 0, 0.94);
+  background: rgba(0, 0, 0, 0.86);
   border-bottom: 1px solid var(--line);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+header.top.is-scrolled {
+  background: rgba(0, 0, 0, 0.98);
+  border-bottom-color: rgba(243, 154, 31, 0.42);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
 }
 
 header.top .wrap {
@@ -147,11 +166,17 @@ nav {
 nav a {
   text-decoration: none;
   color: var(--muted);
+  white-space: nowrap;
   transition: color 150ms ease;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.is-active {
   color: var(--text);
+}
+
+nav a.is-active {
+  color: var(--accent);
 }
 
 @media (max-width: 760px) {
@@ -173,6 +198,19 @@ nav a:hover {
     border-top: 1px solid var(--line);
     font-size: 14px;
     scrollbar-width: none;
+    scroll-padding-inline: 28px;
+    --fade-size: 28px;
+    mask:
+      linear-gradient(#000, #000) no-clip subtract,
+      linear-gradient(to right, #000, transparent) 0 0 / var(--nav-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, #000) 100% 0 / var(--nav-fade-end) 100% no-repeat no-clip;
+    transition: --nav-fade-start 200ms ease, --nav-fade-end 200ms ease;
+  }
+  nav.more-start {
+    --nav-fade-start: var(--fade-size);
+  }
+  nav.more-end {
+    --nav-fade-end: var(--fade-size);
   }
   nav::-webkit-scrollbar {
     display: none;
@@ -475,7 +513,12 @@ nav a:hover {
 
 .gs {
   transform: rotate(var(--p));
-  animation: gspin var(--t) linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs {
+    animation: gspin var(--t) linear infinite;
+  }
 }
 
 @keyframes gspin {
@@ -484,12 +527,6 @@ nav a:hover {
   }
   to {
     transform: rotate(calc(var(--p) + var(--d) * 360deg));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gs {
-    animation: none;
   }
 }
 
@@ -696,16 +733,22 @@ dl.panel {
   transform: translateY(-2px);
 }
 
-.p img,
-.shot {
-  display: block;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
+.p-media {
+  overflow: hidden;
   background: #fff;
   margin: -22px -22px 18px;
   width: calc(100% + 44px);
-  max-width: none;
+  aspect-ratio: 4 / 3;
   border-bottom: 1px solid var(--line);
+}
+
+.p .shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  max-width: none;
 }
 
 .p h3 {
@@ -794,13 +837,19 @@ dl.panel {
   border-color: rgba(243, 154, 31, 0.65);
 }
 
+.gal-media {
+  overflow: hidden;
+  background: #fff;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--line);
+}
+
 .gal figure img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: contain;
   background: #fff;
-  border-bottom: 1px solid var(--line);
 }
 
 .gal figcaption {
@@ -933,6 +982,229 @@ footer .wrap {
   transform: translateY(-2px);
 }
 
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 11, 13, 0.94);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font: 600 13px 'Barlow', system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 10px;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: opacity 180ms ease, translate 180ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.back-to-top[data-visible="true"] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 [hidden] {
   display: none !important;
+}
+
+/* Scroll Progress Indicator & Scroll-Driven Animations */
+#scroll-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 50;
+  pointer-events: none;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scroll-progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes growProgress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes headerElevate {
+    to {
+      background: rgba(0, 0, 0, 0.98);
+      border-bottom-color: rgba(243, 154, 31, 0.42);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+    }
+  }
+
+  @keyframes revealNavFadeStart {
+    to {
+      --nav-fade-start: 28px;
+    }
+  }
+
+  @keyframes hideNavFadeEnd {
+    from {
+      --nav-fade-end: 28px;
+    }
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    #scroll-progress {
+      animation: growProgress auto linear;
+      animation-timeline: scroll(root block);
+    }
+
+    header.top {
+      animation: headerElevate auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 160px;
+    }
+
+    @media (max-width: 760px) {
+      header.top nav {
+        animation: revealNavFadeStart linear both, hideNavFadeEnd linear both;
+        animation-timeline: scroll(self inline);
+        animation-range: 0 28px, calc(100% - 28px) 100%;
+      }
+    }
+  }
+
+  @keyframes scrollRevealUp {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+      scale: 0.985;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes imageDepthScrub {
+    from {
+      translate: 0 -4%;
+      scale: 1.05;
+    }
+    to {
+      translate: 0 4%;
+      scale: 1.01;
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    [data-animate="reveal"] {
+      animation: scrollRevealUp auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    [data-animate="card"] {
+      animation: scrollRevealUp auto linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--stagger, 0) * 4%) cover calc(22% + var(--stagger, 0) * 4%);
+    }
+
+    .p-media .shot,
+    .gal-media img {
+      animation: imageDepthScrub auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+
+  @keyframes bannerGearParallax {
+    exit 0% {
+      translate: 0 0;
+      opacity: 0.3;
+    }
+    exit 100% {
+      translate: 0 18%;
+      opacity: 0.06;
+    }
+  }
+
+  @keyframes bannerMainParallax {
+    exit 0% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    exit 100% {
+      translate: 0 -24px;
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes bannerShowcaseParallax {
+    exit 0% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    exit 100% {
+      translate: 0 -40px;
+      opacity: 0.35;
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: exit)) {
+    .banner {
+      view-timeline: --banner-view block;
+    }
+
+    .banner svg.gears {
+      animation: bannerGearParallax auto linear both;
+      animation-timeline: --banner-view;
+    }
+
+    .banner-main {
+      animation: bannerMainParallax auto linear both;
+      animation-timeline: --banner-view;
+    }
+
+    .banner-showcase {
+      animation: bannerShowcaseParallax auto linear both;
+      animation-timeline: --banner-view;
+    }
+  }
+
+  /* IntersectionObserver fallback when native view() timeline is unsupported */
+  html.scroll-fallback [data-animate] {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.985;
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--stagger, 0) * 65ms);
+  }
+
+  html.scroll-fallback [data-animate].is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
 }
