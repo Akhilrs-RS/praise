@@ -133,7 +133,7 @@ export default function App() {
           onQuoteClick={(productName) => setSelectedMachine(productName)}
         />
       </main>
-      <Footer />
+      <Footer categories={categories} contactInfo={contactInfo} />
       <BackToTop visible={showBackToTop} />
       <WhatsAppFloat whatsappNumber={contactInfo.whatsappNumber} />
     </>

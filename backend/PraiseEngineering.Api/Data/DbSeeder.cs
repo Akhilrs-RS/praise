@@ -59,7 +59,7 @@ public static class DbSeeder
                             Name = "Brick moulds",
                             Description = "Machined steel moulds for hydraulic brick machines, built to the exact brick and block dimensions you supply.",
                             Accessories = "Mould liners, spare mould sets",
-                            ImageKey = null,
+                            ImageKey = "brick-moulds",
                             SortOrder = 3
                         }
                     }
@@ -151,6 +151,16 @@ public static class DbSeeder
             };
 
             db.MachineCategories.AddRange(categories);
+        }
+        else
+        {
+            var brickMoulds = await db.Machines
+                .FirstOrDefaultAsync(m => m.Slug == "brick-moulds" && m.ImageKey == null, ct);
+            if (brickMoulds is not null)
+            {
+                brickMoulds.ImageKey = "brick-moulds";
+                brickMoulds.UpdatedAt = DateTime.UtcNow;
+            }
         }
 
         var adminUsername = config["AdminSeed:Username"];

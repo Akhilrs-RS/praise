@@ -1,5 +1,6 @@
 import hydraulicImg from '../assets/hydraulic-brick-machine.jpg';
 import hopperImg from '../assets/hopper-concrete-mixer.jpg';
+import brickMouldsImg from '../assets/brick-moulds.jpg';
 import interlockImg from '../assets/interlock-vibrator-table.jpg';
 import panMixerImg from '../assets/pan-mixer.jpg';
 import soilSievingImg from '../assets/soil-sieving-machine.jpg';
@@ -10,6 +11,7 @@ import singleWheelTrolleyImg from '../assets/arbana-trolley-single-wheel.jpg';
 export const MACHINE_IMAGES = {
   'hydraulic-brick-machine': hydraulicImg,
   'hopper-concrete-mixer': hopperImg,
+  'brick-moulds': brickMouldsImg,
   'interlock-vibrator-table': interlockImg,
   'pan-mixer': panMixerImg,
   'soil-sieving-machine': soilSievingImg,
@@ -186,7 +188,7 @@ export const MACHINE_CATEGORIES = [
       },
       {
         name: 'Brick moulds',
-        image: null,
+        image: brickMouldsImg,
         alt: 'Brick moulds',
         description:
           'Machined steel moulds for hydraulic brick machines, built to the exact brick and block dimensions you supply.',
