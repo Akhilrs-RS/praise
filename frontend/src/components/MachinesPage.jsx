@@ -10,7 +10,7 @@ export default function MachinesPage({
     <div id="view-machines" hidden={hidden}>
       <section id="products" className="mpage">
         <div className="wrap">
-          <div className="mtools">
+          <div className="mtools" data-animate="reveal">
             <a className="btn btn-outline" href="#top">
               &larr; Back to home
             </a>
@@ -23,8 +23,8 @@ export default function MachinesPage({
               Request product catalogue (PDF)
             </a>
           </div>
-          <h2>Our machines</h2>
-          <p className="lead">
+          <h2 data-animate="reveal">Our machines</h2>
+          <p className="lead" data-animate="reveal">
             Hydraulic brick machines, hollow and solid block presses, mixers, moulds, and site
             trolleys. Every model is supplied with matching accessories and spares.
           </p>

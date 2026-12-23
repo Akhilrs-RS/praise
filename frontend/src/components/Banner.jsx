@@ -100,8 +100,8 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
         </div>
 
         <div className="banner-strip" aria-label="Workshop highlights">
-          {BANNER_HIGHLIGHTS.map((item) => (
-            <div key={item.label} className="banner-stat">
+          {BANNER_HIGHLIGHTS.map((item, idx) => (
+            <div key={item.label} className="banner-stat" style={{ '--stat-i': idx }}>
               <strong>{item.label}</strong>
               <span>{item.detail}</span>
             </div>

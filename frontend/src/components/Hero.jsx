@@ -1,27 +1,39 @@
 import { HERO_CONTENT } from '../data/siteData';
 
 export default function Hero() {
+  const links = [
+    { href: '#about', label: 'About PEW' },
+    { href: '#manufacturing', label: 'Workshop fabrication' },
+    { href: '#services', label: 'Services & spares' },
+    { href: '#gallery', label: 'Machine gallery' },
+  ];
+
   return (
     <div id="intro" className="hero">
       <div className="wrap hero-row">
-        <div data-animate="reveal">
-          <p className="hero-eyebrow">{HERO_CONTENT.eyebrow}</p>
-          <h2>{HERO_CONTENT.headline}</h2>
-          <p className="hero-summary">{HERO_CONTENT.summary}</p>
+        <div>
+          <p className="hero-eyebrow" data-animate="card" style={{ '--stagger': 0 }}>
+            {HERO_CONTENT.eyebrow}
+          </p>
+          <h2 data-animate="card" style={{ '--stagger': 1 }}>
+            {HERO_CONTENT.headline}
+          </h2>
+          <p className="hero-summary" data-animate="card" style={{ '--stagger': 2 }}>
+            {HERO_CONTENT.summary}
+          </p>
         </div>
-        <div className="hero-links" data-animate="card" style={{ '--stagger': 1 }} aria-label="Quick section links">
-          <a className="btn btn-outline" href="#about">
-            About PEW
-          </a>
-          <a className="btn btn-outline" href="#manufacturing">
-            Workshop fabrication
-          </a>
-          <a className="btn btn-outline" href="#services">
-            Services &amp; spares
-          </a>
-          <a className="btn btn-outline" href="#gallery">
-            Machine gallery
-          </a>
+        <div className="hero-links" aria-label="Quick section links">
+          {links.map((link, idx) => (
+            <a
+              key={link.href}
+              className="btn btn-outline"
+              href={link.href}
+              data-animate="card"
+              style={{ '--stagger': idx }}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       </div>
     </div>

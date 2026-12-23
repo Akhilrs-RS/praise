@@ -43,7 +43,7 @@ export default function ContactSection({
   return (
     <section id="contact">
       <div className="wrap contact">
-        <div data-animate="reveal">
+        <div data-animate="slide-left">
           <h2>Ask for a quote</h2>
           <p className="lead">
             Tell us which machine you need, your block or brick sizes, and your daily output target.
@@ -60,7 +60,7 @@ export default function ContactSection({
           </a>
         </div>
 
-        <dl className="panel" data-animate="card" style={{ '--stagger': 1 }}>
+        <dl className="panel" data-animate="slide-right">
           {contactInfo.phoneDisplay && (
             <>
               <dt>Phone / WhatsApp</dt>
@@ -103,19 +103,20 @@ export default function ContactSection({
           className="panel enq"
           id="enq"
           aria-labelledby="enq-heading"
-          data-animate="reveal"
           onSubmit={handleSubmit}
         >
-          <h3 id="enq-heading">Send an enquiry</h3>
-          <label htmlFor="enq-n">
+          <h3 id="enq-heading" data-animate="reveal">
+            Send an enquiry
+          </h3>
+          <label htmlFor="enq-n" data-animate="card" style={{ '--stagger': 0 }}>
             Name
             <input id="enq-n" name="n" autoComplete="name" required />
           </label>
-          <label htmlFor="enq-p">
+          <label htmlFor="enq-p" data-animate="card" style={{ '--stagger': 1 }}>
             Phone
             <input id="enq-p" name="p" type="tel" inputMode="tel" autoComplete="tel" required />
           </label>
-          <label htmlFor="enq-e">
+          <label htmlFor="enq-e" data-animate="card" style={{ '--stagger': 0 }}>
             Email (optional)
             <input
               id="enq-e"
@@ -127,7 +128,7 @@ export default function ContactSection({
               spellCheck={false}
             />
           </label>
-          <label htmlFor="enq-m">
+          <label htmlFor="enq-m" data-animate="card" style={{ '--stagger': 1 }}>
             Machine
             <select
               name="m"
@@ -142,11 +143,11 @@ export default function ContactSection({
               ))}
             </select>
           </label>
-          <label htmlFor="enq-t" className="full">
+          <label htmlFor="enq-t" className="full" data-animate="reveal">
             Block sizes, daily target &amp; notes
             <textarea id="enq-t" name="t" rows={3} />
           </label>
-          <div className="full flex flex-wrap items-center gap-4">
+          <div className="full flex flex-wrap items-center gap-4" data-animate="footer-reveal">
             <button className="btn" type="submit" disabled={submitting}>
               {submitting ? 'Sending enquiry...' : 'Send enquiry'}
             </button>

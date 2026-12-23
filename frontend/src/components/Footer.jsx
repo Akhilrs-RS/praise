@@ -23,7 +23,7 @@ export default function Footer({
     <footer className="site-footer" aria-label="Site footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div className="footer-brand">
+          <div className="footer-brand" data-animate="slide-left">
             <a className="footer-logo" href="#top" aria-label="Praise Engineering Works home">
               <img className="mark" src={pewMark} alt="PEW logo" />
               <span>Praise Engineering Works</span>
@@ -48,7 +48,7 @@ export default function Footer({
             </div>
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col" data-animate="card" style={{ '--stagger': 1 }}>
             <h3>Navigation</h3>
             <nav aria-label="Footer navigation">
               <ul className="footer-links">
@@ -61,7 +61,7 @@ export default function Footer({
             </nav>
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col" data-animate="card" style={{ '--stagger': 2 }}>
             <h3>Machinery</h3>
             <ul className="footer-links">
               {categories.map((cat) => (
@@ -82,7 +82,7 @@ export default function Footer({
             </ul>
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col" data-animate="card" style={{ '--stagger': 3 }}>
             <h3>Contact &amp; Workshop</h3>
             <address className="footer-address">
               <dl>
@@ -136,7 +136,7 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="footer-bottom">
+        <div className="footer-bottom" data-animate="footer-reveal">
           <span>
             <span className="rule" />
             &copy; {year} Praise Engineering Works. All rights reserved.
