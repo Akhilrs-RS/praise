@@ -23,8 +23,10 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
       <div className="banner-inner wrap">
         <div className="banner-grid">
           <div className="banner-main">
-            <p className="banner-eyebrow">In-House Machinery Workshop · Kerala, India</p>
-            <img className="banner-logo" src={bannerLogo} alt="Praise Engineering Works" />
+            <div className="banner-brand-row">
+              <img className="banner-logo" src={bannerLogo} alt="Praise Engineering Works" />
+              <p className="banner-eyebrow">In-House Machinery Workshop · Kerala, India</p>
+            </div>
             <h1 className="banner-title">
               Brick, block &amp; interlock machines built for daily yard output.
             </h1>
@@ -33,10 +35,10 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
               sieves, and site trolleys—fabricated, assembled, and load-tested under one roof.
             </p>
             <div className="banner-actions">
-              <a className="btn big" href="#machines">
+              <a className="btn" href="#machines">
                 Explore machines <span aria-hidden="true">&rarr;</span>
               </a>
-              <a className="btn big btn-outline" href="#contact">
+              <a className="btn btn-outline" href="#contact">
                 Request a quote
               </a>
               <a className="banner-scroll-link" href="#intro">
@@ -47,13 +49,6 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
 
           {current && (
             <div className="banner-showcase panel" aria-label="Featured workshop machines">
-              <div className="showcase-top">
-                <span className="showcase-kicker">{current.categoryTitle}</span>
-                <span className="showcase-count">
-                  0{activeIndex + 1} / 0{featured.length}
-                </span>
-              </div>
-
               <div className="showcase-media">
                 <img
                   src={current.image}
@@ -62,9 +57,19 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
                 />
               </div>
 
-              <div className="showcase-body">
-                <h3>{current.name}</h3>
-                <p>{current.description}</p>
+              <div className="showcase-content">
+                <div className="showcase-top">
+                  <span className="showcase-kicker">{current.categoryTitle}</span>
+                  <span className="showcase-count">
+                    0{activeIndex + 1} / 0{featured.length}
+                  </span>
+                </div>
+
+                <div className="showcase-body">
+                  <h3>{current.name}</h3>
+                  <p>{current.description}</p>
+                </div>
+
                 <div className="showcase-footer">
                   <span className="showcase-acc">
                     <b>Includes:</b> {current.accessories}

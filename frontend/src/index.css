@@ -217,13 +217,12 @@ nav a.is-active {
   }
 }
 
-/* Full-Height Workshop Opening Screen */
+/* Horizontal Workshop Opening Banner */
 .banner {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   padding: 0;
-  min-height: max(560px, calc(100svh - var(--header-h)));
   display: flex;
   flex-direction: column;
   background: #000000;
@@ -236,8 +235,8 @@ nav a.is-active {
   width: 100%;
   height: 100%;
   display: block;
-  opacity: 0.3;
-  filter: saturate(0.8) brightness(0.68);
+  opacity: 0.34;
+  filter: saturate(0.82) brightness(0.72);
 }
 
 .banner::after {
@@ -247,29 +246,26 @@ nav a.is-active {
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.8) 54%, rgba(0, 0, 0, 0.9) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.94) 100%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.78) 52%, rgba(0, 0, 0, 0.9) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.92) 100%);
 }
 
 .banner-inner {
   position: relative;
   z-index: 2;
-  flex: 1;
   width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: clamp(28px, 4.5vh, 48px);
-  padding-bottom: clamp(24px, 3.5vh, 36px);
-  gap: clamp(24px, 4vh, 38px);
+  padding-top: clamp(22px, 3vw, 34px);
+  padding-bottom: clamp(18px, 2.5vw, 26px);
+  gap: 20px;
 }
 
 .banner-grid {
-  flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 48px);
+  gap: clamp(20px, 3vw, 36px);
 }
 
 .banner-main {
@@ -278,23 +274,32 @@ nav a.is-active {
   align-items: flex-start;
 }
 
-.banner-eyebrow {
-  margin: 0 0 14px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
+.banner-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 12px;
 }
 
 .banner-logo {
   display: block;
-  width: min(100%, 420px);
-  height: auto;
-  max-height: 148px;
+  width: auto;
+  max-width: min(100%, 220px);
+  height: 58px;
   object-fit: contain;
   object-position: left center;
-  margin-bottom: 18px;
+}
+
+.banner-eyebrow {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .banner-title {
@@ -302,18 +307,18 @@ nav a.is-active {
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.02;
-  font-size: clamp(36px, 4.6vw, 62px);
+  font-size: clamp(32px, 3.8vw, 52px);
   color: var(--text);
-  max-width: 18ch;
+  max-width: 21ch;
   margin: 0;
 }
 
 .banner-lead {
-  margin: 16px 0 26px;
+  margin: 12px 0 20px;
   color: #c2c9d1;
-  font-size: clamp(16px, 1.6vw, 19px);
-  line-height: 1.55;
-  max-width: 52ch;
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  line-height: 1.5;
+  max-width: 54ch;
 }
 
 .banner-actions {
@@ -321,7 +326,7 @@ nav a.is-active {
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
-  gap: 12px;
+  gap: 10px 12px;
 }
 
 .banner-actions .btn-outline {
@@ -341,25 +346,53 @@ nav a.is-active {
   color: var(--accent);
 }
 
-/* Featured Machine Showcase Panel */
+/* Horizontal Featured Machine Showcase Card */
 .banner-showcase {
-  padding: 20px;
+  padding: 16px;
   border-top: 3px solid var(--accent);
   background: rgba(10, 11, 13, 0.96);
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 14px 16px;
+  align-items: stretch;
+}
+
+.showcase-media {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.showcase-content {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
 }
 
 .showcase-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .showcase-kicker {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -373,52 +406,38 @@ nav a.is-active {
   font-variant-numeric: tabular-nums;
 }
 
-.showcase-media {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.showcase-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
 .showcase-body h3 {
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: var(--text);
 }
 
 .showcase-body p {
-  margin: 0 0 12px;
-  font-size: 15px;
+  margin: 0;
+  font-size: 14px;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .showcase-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
 }
 
 .showcase-acc {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--muted);
-  flex: 1 1 180px;
+  flex: 1 1 140px;
 }
 
 .showcase-acc b {
@@ -427,23 +446,26 @@ nav a.is-active {
 
 .showcase-footer .btn.sm {
   margin-top: 0;
+  padding: 7px 14px;
+  font-size: 13px;
 }
 
 .showcase-tabs {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
 .showcase-tab {
   appearance: none;
-  text-align: left;
+  text-align: center;
   background: var(--bg);
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 8px 10px;
-  font: 600 13px/1.25 'Barlow', system-ui, sans-serif;
+  padding: 7px 8px;
+  font: 600 12.5px/1.25 'Barlow', system-ui, sans-serif;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
@@ -467,7 +489,7 @@ nav a.is-active {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  padding-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -481,19 +503,19 @@ nav a.is-active {
 
 .banner-stat strong {
   font-family: 'Saira Condensed', Impact, sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--text);
 }
 
 .banner-stat span {
-  font-size: 13.5px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.35;
   color: var(--muted);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1020px) {
   .banner-grid {
     grid-template-columns: 1fr;
   }
@@ -502,12 +524,22 @@ nav a.is-active {
   }
 }
 
-@media (max-width: 560px) {
-  .banner-strip {
+@media (max-width: 640px) {
+  .banner-showcase {
     grid-template-columns: 1fr;
   }
   .showcase-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .banner-strip {
     grid-template-columns: 1fr;
+  }
+  .banner-eyebrow {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
