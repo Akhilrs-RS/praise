@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react';
 import bannerLogo from '../assets/banner-logo.webp';
-import { BANNER_HIGHLIGHTS, MACHINE_CATEGORIES } from '../data/siteData';
+import { BANNER_HIGHLIGHTS, HERO_CONTENT, MACHINE_CATEGORIES } from '../data/siteData';
 import BannerGears from './BannerGears';
+
+const QUICK_JUMP_LINKS = [
+  { href: '#about', label: 'About PEW' },
+  { href: '#manufacturing', label: 'Workshop fabrication' },
+  { href: '#services', label: 'Services & spares' },
+  { href: '#gallery', label: 'Machine gallery' },
+];
 
 export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }) {
   const featured = useMemo(() => {
@@ -27,13 +34,8 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
               <img className="banner-logo" src={bannerLogo} alt="Praise Engineering Works" />
               <p className="banner-eyebrow">In-House Machinery Workshop · Kerala, India</p>
             </div>
-            <h1 className="banner-title">
-              Brick, block &amp; interlock machines built for daily yard output.
-            </h1>
-            <p className="banner-lead">
-              Hydraulic brick presses, concrete &amp; pan mixers, interlock vibrator tables, soil
-              sieves, and site trolleys—fabricated, assembled, and load-tested under one roof.
-            </p>
+            <h1 className="banner-title">{HERO_CONTENT.headline}</h1>
+            <p className="banner-lead">{HERO_CONTENT.summary}</p>
             <div className="banner-actions">
               <a className="btn" href="#machines">
                 Explore machines <span aria-hidden="true">&rarr;</span>
@@ -41,7 +43,7 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
               <a className="btn btn-outline" href="#contact">
                 Request a quote
               </a>
-              <a className="banner-scroll-link" href="#intro">
+              <a className="banner-scroll-link" href="#about">
                 Workshop details &darr;
               </a>
             </div>
@@ -104,13 +106,23 @@ export default function Banner({ categories = MACHINE_CATEGORIES, onQuoteClick }
           )}
         </div>
 
-        <div className="banner-strip" aria-label="Workshop highlights">
-          {BANNER_HIGHLIGHTS.map((item, idx) => (
-            <div key={item.label} className="banner-stat" style={{ '--stat-i': idx }}>
-              <strong>{item.label}</strong>
-              <span>{item.detail}</span>
-            </div>
-          ))}
+        <div className="banner-bottom">
+          <div className="banner-strip" aria-label="Workshop highlights">
+            {BANNER_HIGHLIGHTS.map((item, idx) => (
+              <div key={item.label} className="banner-stat" style={{ '--stat-i': idx }}>
+                <strong>{item.label}</strong>
+                <span>{item.detail}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="banner-quick-row" aria-label="Quick section links">
+            {QUICK_JUMP_LINKS.map((link) => (
+              <a key={link.href} className="banner-quick-link" href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

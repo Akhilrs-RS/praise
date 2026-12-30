@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Header from './components/Header';
 import Banner from './components/Banner';
-import Hero from './components/Hero';
 import MachinesCta from './components/MachinesCta';
 import {
   AboutSection,
@@ -112,7 +111,6 @@ export default function App() {
             categories={categories}
             onQuoteClick={(productName) => setSelectedMachine(productName)}
           />
-          <Hero />
           <AboutSection />
           <WhySection />
           <ManufacturingSection />
